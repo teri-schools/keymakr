@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routers.tasks import tasks as tasks_router
+from routers.tasks import tasks_router as tasks_router
 from services.task_service import TaskService
 
 

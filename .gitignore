@@ -4,3 +4,5 @@ __pycache__/
 .ruff_cache/
 .vscode/
 .cursor/
+.pytest_cache/
+.venv

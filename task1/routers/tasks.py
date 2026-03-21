@@ -5,15 +5,15 @@ from dependencies import get_task_service
 from schemas.task import CreateTask, UpdateTask
 from services.task_service import TaskService
 
-tasks = APIRouter()
+tasks_router = APIRouter()
 
 
-@tasks.get("/tasks")
+@tasks_router.get("/tasks")
 def get_tasks(service: TaskService = Depends(get_task_service)):
     return service.get_all_tasks()
 
 
-@tasks.post("/create_task")
+@tasks_router.post("/create_task")
 def add_create_task(data: CreateTask, service: TaskService = Depends(get_task_service)):
     result = service.create_task(data)
     if result and type(result) is dict:
@@ -21,7 +21,7 @@ def add_create_task(data: CreateTask, service: TaskService = Depends(get_task_se
     else:
         raise HTTPException(status_code=400, detail="Failed to create task")
 
-@tasks.put("/update_task/{task_id}")
+@tasks_router.put("/update_task/{task_id}")
 def update_task_by_id(
     task_id: int, data: UpdateTask, service: TaskService = Depends(get_task_service)
 ):
@@ -31,7 +31,7 @@ def update_task_by_id(
     else:
         raise HTTPException(status_code=404, detail="Task not found")
 
-@tasks.delete("/delete_task/{task_id}")
+@tasks_router.delete("/delete_task/{task_id}")
 def delete_task_by_id(task_id: int, service: TaskService = Depends(get_task_service)):
     result = service.delete_task(task_id)
     if result:
