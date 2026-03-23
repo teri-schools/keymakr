@@ -1,0 +1,15 @@
+# Перший запуск: навчити модель у тому ж volume, що й API:
+#   docker compose run --rm api python scripts/train.py
+# Потім: docker compose up --build
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      - task3_models:/models
+
+volumes:
+  task3_models:
